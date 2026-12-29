@@ -11,6 +11,7 @@ $('#back').onclick=()=>{n--;show()};show();
 f.onsubmit=async e=>{e.preventDefault();if(n<2){n++;return show()}
  const d=Object.fromEntries(new FormData(f));
  if(!d.name.trim()||!d.phone.trim())return $('#msg').textContent='نام و راه تماس را وارد کن.';
+ if(!/^(\+98|0098|0)?9\d{9}$/.test(d.phone.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[\s-]/g,'')))return $('#msg').textContent='شماره موبایل را کامل وارد کن، مثل ۰۹۱۲۳۴۵۶۷۸۹.';
  const url='https://wa.me/989938277055?text='+encodeURIComponent(`درخواست مشاوره\n\nنام: ${d.name}\nتماس: ${d.phone}\nخدمت: ${d.service}\nبودجه: ${d.budget}\n\n${d.message}`);
  f.innerHTML=`<div class="done"><b>✓</b><h2>پیامت آماده است</h2><p>در واتساپ دکمه‌ی ارسال را بزن تا به دست ما برسد.</p><a class="btn p" id="wa" href="${url}">باز کردن واتساپ</a></div>`;
  location.href=url};

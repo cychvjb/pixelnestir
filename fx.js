@@ -19,7 +19,7 @@ if(c){const x=c.getContext('2d');let mx=0,my=0,px=-999,py=-999,t=0;
 if(document.body.dataset.page==='services'){
  const items=[['طراحی لوگو و هویت',8],['طراحی گرافیک',4],['طراحی سایت',15],['طراحی UI/UX',18],['شبکه‌های اجتماعی',6],['موشن گرافیک',10],['بازاریابی دیجیتال',8]];
  const s=document.createElement('section');
- s.innerHTML=`<h2>هزینه‌ی پروژه‌ات را تخمین بزن</h2><div class="card calc"><div>${items.map(([n,v])=>`<label><input type="checkbox" value="${v}" data-n="${n}"><span>${n}</span></label>`).join('')}<label><input type="checkbox" id="rush"><span>تحویل فوری</span></label></div><h1 id="total"></h1><p>برآورد اولیه است؛ قیمت نهایی بعد از گفت‌وگو مشخص می‌شود.</p><a class="btn p" id="order">ارسال در واتساپ</a></div>`;
+ s.innerHTML=`<h2>هزینه‌ی پروژه‌ات را تخمین بزن</h2><div class="card calc"><div>${items.map(([n,v])=>`<label><input type="checkbox" value="${v}" data-n="${n}"><span>${n}</span></label>`).join('')}<label><input type="checkbox" id="rush"><span>تحویل فوری</span></label></div><p id="total" style="font-size:2em;font-weight:700"></p><p>برآورد اولیه است؛ قیمت نهایی بعد از گفت‌وگو مشخص می‌شود.</p><a class="btn p" id="order">ارسال در واتساپ</a></div>`;
  $('#app').append(s);
  const up=()=>{const on=all('.calc [data-n]:checked'),sum=Math.round(on.reduce((a,i)=>a+ +i.value,0)*($('#rush').checked?1.3:1)*10)/10;
   $('#total').textContent=sum.toLocaleString('fa-IR')+' میلیون تومان';
@@ -49,3 +49,6 @@ document.querySelectorAll('.card,.bank').forEach(el=>{if(el.querySelector('input
  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`});
  el.addEventListener('pointerleave',()=>el.style.transform='')});
 })();
+
+document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(e=>e.setAttribute('aria-label',e.placeholder));
+document.querySelector('#plan')?.setAttribute('aria-label','انتخاب پلن');
