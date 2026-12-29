@@ -78,3 +78,5 @@ h2::after{content:"";display:block;width:54px;height:4px;margin-top:8px;border-r
 .marq{mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#loader{display:none}}
 #amt::after,.done h2::after{display:none}
+
+footer a{display:inline-block;padding:6px 10px}main ul,main ol{padding-inline-start:22px}main ul{list-style:none}main ol li::before{display:none}a:focus-visible{outline:2px solid var(--sky)}

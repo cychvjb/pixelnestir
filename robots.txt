@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cychvjb.github.io/pixelnestir/sitemap.xml

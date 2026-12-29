@@ -21,18 +21,18 @@ about:()=>`<section><h1>${B.owner}</h1><p dir="ltr">${B.en}</p><p>${R.role}. ${R
 journal:()=>`<section style="max-width:800px"><h1>ژورنال</h1>${map(DATA.articles,(a,i)=>`<details class="card"><summary><h3>${a.title}</h3><p>${a.desc}</p></summary>${map(EXTRA.articles[i],p=>`<p>${p}</p><br>`)}</details>`)}</section>`,
 pay:()=>{const list=DATA.pricing.filter(p=>p.price);return `<section style="max-width:560px"><h1>پرداخت</h1><p>پلن را انتخاب کن. برای شروع، نیمی از مبلغ پایه را کارت‌به‌کارت کن.</p><select id="plan">${map(list,(p,i)=>`<option value="${i}">پلن ${p.title}، از ${fa(p.price)}</option>`)}</select><h2 id="amt"></h2><div class="bank"><img src="mark.png" alt=""><span>${CARD.bank}</span><b dir="ltr">${CARD.no}</b><span>${CARD.name}</span></div><button class="btn p" id="copy">کپی شماره کارت</button><a class="btn" id="send">ارسال رسید در واتساپ</a><p>قبل از واریز، مبلغ نهایی را با ما هماهنگ کن. بعد از واریز، عکس رسید را در واتساپ بفرست.</p></section>`},
 consult:()=>'',
-contact:()=>`<section style="max-width:640px"><h1>تماس با ما</h1><p>پیامت را بنویس؛ در واتساپ آماده‌ی ارسال می‌شود.</p><form><input name="n" placeholder="نام" required><input name="s" placeholder="موضوع پروژه"><textarea name="m" rows="5" placeholder="توضیح پروژه" required></textarea><button class="btn p">ادامه در واتساپ</button></form><p dir="ltr"><a href="tel:${B.phone}">${B.phone}</a></p><p><a href="mailto:${B.email}">${B.email}</a></p><p><a href="https://instagram.com/${B.me}">اینستاگرام ایلیا: <bdi>@${B.me}</bdi></a></p><p>${B.loc}</p></section>`};
+contact:()=>`<section style="max-width:640px"><h1>تماس با ما</h1><p>پیامت را بنویس؛ در واتساپ آماده‌ی ارسال می‌شود.</p><form><input name="n" placeholder="نام" autocomplete="name" required maxlength="60"><input name="c" placeholder="نام شرکت" maxlength="80"><input name="t" placeholder="موبایل یا ایمیل" required minlength="5" maxlength="80"><input name="s" placeholder="خدمت موردنیاز" required maxlength="80"><textarea name="m" rows="5" placeholder="توضیح پروژه" required minlength="10" maxlength="800"></textarea><input name="b" placeholder="بودجه‌ی تقریبی" maxlength="60"><input name="d" placeholder="زمان‌بندی مورد انتظار" maxlength="60"><button class="btn p">ادامه در واتساپ</button></form><p dir="ltr"><a href="tel:${B.phone}">${B.phone}</a></p><p><a href="mailto:${B.email}">${B.email}</a></p><p><a href="https://instagram.com/${B.me}">اینستاگرام ایلیا: <bdi>@${B.me}</bdi></a></p><p>${B.loc}</p></section>`};
 const page=document.body.dataset.page;
-q('#app').innerHTML=P[page]();
+if(q('#app'))q('#app').innerHTML=P[page]();
 q(`nav a[data-p="${page}"]`).className='on';
 q('#mb').onclick=()=>q('nav').classList.toggle('open');
-q('footer').innerHTML=`<p>${B.tagline}</p><a href="${ig}">اینستاگرام</a><a href="${tg}">تلگرام</a><a href="${wa}">واتساپ</a><p>© PixelNest</p>`;
+q('footer').innerHTML=`<p>${B.tagline}</p><a href="${ig}">اینستاگرام</a><a href="${tg}">تلگرام</a><a href="${wa}">واتساپ</a><p><a href="web-design-borujen.html">طراحی سایت در بروجن</a> <a href="web-design-shahrekord.html">طراحی سایت برای کسب‌وکارهای شهرکرد</a> <a href="corporate-website.html">طراحی سایت شرکتی</a> <a href="ecommerce-website.html">طراحی سایت فروشگاهی</a> </p><p>© PixelNest</p>`;
 const sel=q('#plan');
 if(sel){const list=DATA.pricing.filter(p=>p.price);const k=Math.trunc(+new URLSearchParams(location.search).get('p'));sel.value=k>=0&&k<list.length?k:0;
  const up=()=>{const p=list[sel.value],v=p.price/2;q('#amt').textContent='پیش‌پرداخت: '+fa(v);q('#send').href=wa+'?text='+encodeURIComponent(`سلام، برای پلن ${p.title} مبلغ ${fa(v)} واریز می‌کنم. رسید را می‌فرستم.`)};sel.onchange=up;up();
  q('#copy').onclick=async e=>{const n=CARD.no.replace(/-/g,'');try{await navigator.clipboard.writeText(n);e.target.textContent='کپی شد ✓'}catch{e.target.textContent=n}}}
 const f=page==='contact'&&q('form');
-if(f){f.s.value=new URLSearchParams(location.search).get('s')?.slice(0,80)||'';f.onsubmit=e=>{e.preventDefault();location.href=wa+'?text='+encodeURIComponent(`سلام، ${f.n.value} هستم.\n${f.s.value}\n${f.m.value}`)}}
+if(f){f.s.value=new URLSearchParams(location.search).get('s')?.slice(0,80)||'';f.onsubmit=e=>{e.preventDefault();location.href=wa+'?text='+encodeURIComponent([['نام','n'],['شرکت','c'],['تماس','t'],['خدمت','s'],['توضیح','m'],['بودجه','b'],['زمان','d']].map(([l,k])=>l+': '+(f[k].value.trim()||'-')).join('\n'))}}
 const ld=q('#loader');
 if(ld){const done=()=>{ld.classList.add('out');setTimeout(()=>ld.remove(),600)};setTimeout(done,1800)}
 
